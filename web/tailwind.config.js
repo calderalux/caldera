@@ -1,0 +1,95 @@
+/** @type {import('tailwindcss').Config} */
+module.exports = {
+  content: [
+    "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
+    "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
+    "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
+  ],
+  theme: {
+    extend: {
+      fontFamily: {
+        heading: ['Playfair Display', 'serif'],
+        body: ['Lato', 'sans-serif'],
+      },
+      fontSize: {
+        'h1': ['48px', { lineHeight: '1.1', fontWeight: '900' }],
+        'h2': ['40px', { lineHeight: '1.2', fontWeight: '700' }],
+        'h3': ['36px', { lineHeight: '1.25', fontWeight: '600' }],
+        'h4': ['32px', { lineHeight: '1.3', fontWeight: '600' }],
+        'h5': ['28px', { lineHeight: '1.35', fontWeight: '600' }],
+        'h6': ['28px', { lineHeight: '1.4', fontWeight: '600' }],
+        'body': ['16px', { lineHeight: '1.6', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '1.6', fontWeight: '400' }],
+        'caption': ['14px', { lineHeight: '1.5', fontWeight: '400' }],
+        'caption-sm': ['10px', { lineHeight: '1.5', fontWeight: '400' }],
+      },
+      colors: {
+        // Expajo Design System Colors
+        primary: '#4362FF',
+        secondary: '#7530FF', 
+        accent: '#039855',
+        'bg-1': '#F7F7FF',
+        'bg-2': '#FFFFFF',
+        'bg-3': '#F8FAFC',
+        success: '#039855',
+        warning: '#F59E0B',
+        error: '#DC2626',
+        info: '#3B82F6',
+        'text-primary': '#111827',
+        'text-secondary': '#6B7280',
+        'text-tertiary': '#9CA3AF',
+        'text-inverse': '#FFFFFF',
+        // Gray scale
+        gray: {
+          50: '#F9FAFB',
+          100: '#F3F4F6',
+          200: '#E5E7EB',
+          300: '#D1D5DB',
+          400: '#9CA3AF',
+          500: '#6B7280',
+          600: '#4B5563',
+          700: '#374151',
+          800: '#1F2937',
+          900: '#111827',
+        },
+      },
+      spacing: {
+        // 8px base scale
+        '0.5': '4px',
+        '1': '8px',
+        '1.5': '12px',
+        '2': '16px',
+        '2.5': '20px',
+        '3': '24px',
+        '3.5': '28px',
+        '4': '32px',
+        '5': '40px',
+        '6': '48px',
+        '8': '64px',
+        '10': '80px',
+        '12': '96px',
+        '16': '128px',
+        '20': '160px',
+        '24': '192px',
+        '32': '256px',
+      },
+      borderRadius: {
+        'pill': '40px',
+      },
+      boxShadow: {
+        'luxury': '0 10px 30px rgba(0, 0, 0, 0.08)',
+        'luxury-lg': '0 20px 40px rgba(0, 0, 0, 0.12)',
+        'glow': '0 0 20px rgba(67, 98, 255, 0.3)',
+        'glow-secondary': '0 0 20px rgba(117, 48, 255, 0.3)',
+      },
+      backgroundImage: {
+        'gradient-primary': 'linear-gradient(135deg, #4362FF 0%, #7530FF 100%)',
+        'gradient-secondary': 'linear-gradient(135deg, #7530FF 0%, #4362FF 100%)',
+        'gradient-accent': 'linear-gradient(135deg, #039855 0%, #10B981 100%)',
+        'gradient-hero': 'linear-gradient(135deg, #F7F7FF 0%, #E0E7FF 100%)',
+      },
+    },
+  },
+  plugins: [],
+}
+

@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Card, CardBody, CardHeader, CardMedia } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardMedia } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 
 export function DestinationCard({
@@ -26,11 +26,11 @@ export function DestinationCard({
           <Badge>{destination.country || ""}</Badge>
         </div>
       </CardHeader>
-      <CardBody>
+      <CardContent>
         <Link href={`/destinations/${destination.slug}`} className="text-emerald-900 hover:underline">
           Explore →
         </Link>
-      </CardBody>
+      </CardContent>
     </Card>
   );
 }

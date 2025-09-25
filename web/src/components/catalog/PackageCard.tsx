@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Card, CardBody, CardHeader, CardMedia } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardMedia } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { formatUSD } from "@/lib/utils";
 
@@ -22,7 +22,7 @@ export function PackageCard({
           {pkg.luxury && <Badge>Luxury</Badge>}
         </div>
       </CardHeader>
-      <CardBody>
+      <CardContent>
         <div className="flex items-center justify-between text-sm">
           <span>{pkg.durationDays} days</span>
           <span className="font-semibold">{formatUSD(pkg.priceUsd)}</span>
@@ -32,7 +32,7 @@ export function PackageCard({
             View details →
           </Link>
         </div>
-      </CardBody>
+      </CardContent>
     </Card>
   );
 }
