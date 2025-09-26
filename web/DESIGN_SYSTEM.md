@@ -88,7 +88,7 @@ caption-sm: 10px / 1.5 / 400
 - **xl**: 20px
 - **2xl**: 24px
 - **3xl**: 32px
-- **pill**: 40px (Button radius)
+- **pill**: 20px (Button radius)
 - **full**: 9999px (Circular elements)
 
 ## 🎭 Shadows
@@ -124,7 +124,7 @@ caption-sm: 10px / 1.5 / 400
 
 #### Primary Button
 ```tsx
-<Button variant="primary" size="lg">
+<Button variant="primary" size="sm">
   Primary Action
 </Button>
 ```
@@ -136,7 +136,7 @@ caption-sm: 10px / 1.5 / 400
 
 #### Outline Button
 ```tsx
-<Button variant="outline" size="lg">
+<Button variant="outline" size="sm">
   Secondary Action
 </Button>
 ```
@@ -147,7 +147,7 @@ caption-sm: 10px / 1.5 / 400
 
 #### Ghost Button
 ```tsx
-<Button variant="ghost" size="lg">
+<Button variant="ghost" size="sm">
   Subtle Action
 </Button>
 ```

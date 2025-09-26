@@ -1,29 +1,31 @@
 {
-  "name": "naija-tours-platform",
+  "name": "caldera",
   "version": "1.0.0",
-  "description": "Luxury Global Travel Platform - NestJS API",
+  "description": "Expajo luxury travel platform - monorepo",
   "private": true,
   "workspaces": [
     "apps/*",
     "web"
   ],
   "scripts": {
-    "build:api": "pnpm --filter api build",
-    "build:web": "pnpm --filter web build",
-    "build:all": "run-p build:api build:web",
-    "test": "pnpm -r test",
-    "lint": "pnpm -r lint",
-    "format": "prettier --write \"**/*.{ts,js,json,md}\"",
-    "clean": "pnpm -r clean",
-    "dev:api": "pnpm --filter api dev",
-    "dev:web": "pnpm --filter web dev",
-    "dev:all": "run-p dev:api dev:web"
+    "dev": "pnpm run --parallel dev",
+    "build": "pnpm run --recursive build",
+    "test": "pnpm run --recursive test",
+    "lint": "pnpm run --recursive lint",
+    "format": "prettier --write .",
+    "clean": "pnpm run --recursive clean",
+    "web:dev": "pnpm --filter web dev",
+    "api:dev": "pnpm --filter api dev",
+    "web:build": "pnpm --filter web build",
+    "api:build": "pnpm --filter api build"
   },
   "devDependencies": {
-    "prettier": "^3.1.0"
+    "prettier": "^3.0.0",
+    "typescript": "^5.0.0"
   },
   "engines": {
     "node": ">=18.0.0",
     "pnpm": ">=8.0.0"
-  }
+  },
+  "packageManager": "pnpm@10.15.0"
 }

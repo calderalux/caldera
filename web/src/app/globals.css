@@ -1,3 +1,7 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@300;400;500;600;700;800;900&family=Lato:wght@300;400;500;600;700;800;900&display=swap');
 
 :root {
@@ -66,13 +70,8 @@ body {
 }
 
 body {
-  color: rgb(var(--foreground-rgb));
-  background: linear-gradient(
-      to bottom,
-      transparent,
-      rgb(var(--background-end-rgb))
-    )
-    rgb(var(--background-start-rgb));
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-1);
 }
 
 a {
@@ -108,6 +107,39 @@ p {
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
+}
+
+/* Ensure Tailwind classes work with our CSS variables */
+.bg-bg-1 {
+  background-color: var(--color-bg-1) !important;
+}
+
+.bg-bg-2 {
+  background-color: var(--color-bg-2) !important;
+}
+
+.text-text-primary {
+  color: var(--color-text-primary) !important;
+}
+
+.text-text-secondary {
+  color: var(--color-text-secondary) !important;
+}
+
+.text-primary {
+  color: var(--color-primary) !important;
+}
+
+.text-secondary {
+  color: var(--color-secondary) !important;
+}
+
+.text-accent {
+  color: var(--color-accent) !important;
+}
+
+.text-white {
+  color: var(--color-text-inverse) !important;
 }
 
 .bg-gradient-primary {

@@ -1,33 +1,21 @@
-"use client";
-import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+import React from 'react'
+import Link from 'next/link'
 
 interface HeaderCTAProps {
-  variant?: "primary" | "outline" | "ghost";
-  size?: "sm" | "lg" | "xl";
-  className?: string;
-  children?: React.ReactNode;
-  onClick?: () => void;
+  className?: string
 }
 
-export function HeaderCTA({ 
-  variant = "primary", 
-  size = "lg", 
-  className,
-  children = "Start Planning",
-  onClick
-}: HeaderCTAProps) {
+const HeaderCTA: React.FC<HeaderCTAProps> = ({ className = '' }) => {
   return (
-    <Button
-      variant={variant}
-      size={size}
-      onClick={onClick}
-      className={cn(
-        "font-medium transition-all duration-200 hover:scale-105 hover:shadow-glow",
-        className
-      )}
-    >
-      {children}
-    </Button>
-  );
+    <div className={`flex items-center space-x-4 ${className}`}>
+      <Link
+        href="/start-planning"
+        className="px-4 py-2 bg-gradient-primary text-white font-medium rounded-pill hover:scale-105 hover:shadow-luxury transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary/20 text-sm"
+      >
+        Start Planning
+      </Link>
+    </div>
+  )
 }
+
+export default HeaderCTA

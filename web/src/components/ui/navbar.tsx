@@ -3,16 +3,15 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { cn } from "@/lib/utils";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Logo } from "@/components/layout/Logo";
-import { SearchBar } from "@/components/layout/SearchBar";
-import { HeaderCTA } from "@/components/layout/HeaderCTA";
+import Button from "@/components/common/Button";
+import Badge from "@/components/common/Badge";
 import { 
   Menu, 
   X, 
+  Search, 
   User, 
   Heart, 
+  Globe,
   ChevronDown,
   Star
 } from "lucide-react";
@@ -40,7 +39,14 @@ export function Navbar() {
       <div className="mx-auto max-w-7xl px-4">
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
-          <Logo />
+          <Link href="/" className="flex items-center gap-3 group">
+            <div className="w-10 h-10 bg-gradient-primary rounded-lg flex items-center justify-center group-hover:scale-105 transition-transform duration-200">
+              <Globe className="h-6 w-6 text-white" />
+            </div>
+            <span className="font-heading text-2xl font-bold bg-gradient-primary bg-clip-text text-transparent">
+              Expajo
+            </span>
+          </Link>
 
           {/* Desktop Navigation */}
           <nav className="hidden lg:flex items-center gap-8">
@@ -68,7 +74,14 @@ export function Navbar() {
 
           {/* Search Bar */}
           <div className="flex-1 max-w-md mx-8 hidden lg:block">
-            <SearchBar placeholder="Search experiences" />
+            <div className="relative">
+              <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 h-5 w-5 text-gray-400" />
+              <input
+                type="text"
+                placeholder="Search experiences"
+                className="w-full pl-12 pr-4 py-3 rounded-pill border-2 border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all duration-200 bg-gray-50"
+              />
+            </div>
           </div>
 
           {/* Right Side Actions */}
@@ -104,9 +117,9 @@ export function Navbar() {
             </div>
 
             {/* CTA Button */}
-            <HeaderCTA className="hidden md:flex">
+            <Button size="lg" className="hidden md:flex">
               Log In
-            </HeaderCTA>
+            </Button>
 
             {/* Mobile Menu Button */}
             <Button
@@ -145,9 +158,9 @@ export function Navbar() {
                 </Link>
               ))}
               <div className="border-t border-gray-200 pt-4 mt-4">
-                <HeaderCTA className="w-full mb-4">
+                <Button className="w-full mb-4">
                   Start Planning
-                </HeaderCTA>
+                </Button>
                 <div className="space-y-2">
                   {userLinks.map((link) => (
                     <Link

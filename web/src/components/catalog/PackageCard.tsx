@@ -1,8 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Card, CardContent, CardHeader, CardMedia } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { formatUSD } from "@/lib/utils";
+import { Card, CardContent, CardHeader, CardMedia } from "@/components/common/Card";
+import Badge from "@/components/common/Badge";
 
 export function PackageCard({
   pkg,
@@ -10,7 +9,7 @@ export function PackageCard({
   pkg: { id: string; title: string; slug: string; priceUsd: number; durationDays: number; luxury?: boolean; imageUrl?: string };
 }) {
   return (
-    <Card>
+    <Card interactive>
       <CardMedia>
         <div className="relative h-48 w-full">
           <Image alt={pkg.title} src={pkg.imageUrl || "/next.svg"} fill className="object-cover" />
@@ -18,17 +17,17 @@ export function PackageCard({
       </CardMedia>
       <CardHeader>
         <div className="flex items-center justify-between">
-          <h3 className="font-serif text-lg text-emerald-900">{pkg.title}</h3>
-          {pkg.luxury && <Badge>Luxury</Badge>}
+          <h3 className="font-heading text-h6 text-text-primary">{pkg.title}</h3>
+          {pkg.luxury && <Badge variant="accent">Luxury</Badge>}
         </div>
       </CardHeader>
       <CardContent>
-        <div className="flex items-center justify-between text-sm">
+        <div className="flex items-center justify-between text-body text-text-secondary mb-4">
           <span>{pkg.durationDays} days</span>
-          <span className="font-semibold">{formatUSD(pkg.priceUsd)}</span>
+          <span className="font-semibold text-primary">${pkg.priceUsd}</span>
         </div>
-        <div className="mt-4">
-          <Link href={`/packages/${pkg.slug}`} className="text-emerald-900 hover:underline">
+        <div>
+          <Link href={`/packages/${pkg.slug}`} className="text-primary hover:text-secondary transition-colors duration-200">
             View details →
           </Link>
         </div>

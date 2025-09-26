@@ -1,150 +1,70 @@
-"use client";
-import { cn } from "@/lib/utils";
-import { Card, CardContent } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { LocationSelect } from "./LocationSelect";
-import { DateRangePicker } from "./DateRangePicker";
-import { GuestSelector } from "./GuestSelector";
-import { cva, type VariantProps } from "class-variance-authority";
-import * as React from "react";
+import React from 'react'
+import { MapPin, Calendar, Users } from 'lucide-react'
+import Button from '../common/Button'
 
-const planningFormVariants = cva("w-full", {
-  variants: {
-    layout: {
-      horizontal: "flex flex-col lg:flex-row gap-4",
-      vertical: "flex flex-col gap-4",
-      grid: "grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4",
-    },
-    size: {
-      sm: "p-4",
-      md: "p-6",
-      lg: "p-8",
-    },
-  },
-  defaultVariants: {
-    layout: "horizontal",
-    size: "md",
-  },
-});
-
-export interface PlanningFormData {
-  location: string;
-  checkIn: Date | null;
-  checkOut: Date | null;
-  guests: string;
+interface PlanningFormProps {
+  className?: string
 }
 
-export interface PlanningFormProps
-  extends Omit<React.HTMLAttributes<HTMLDivElement>, 'onSubmit'>,
-    VariantProps<typeof planningFormVariants> {
-  data?: PlanningFormData;
-  onDataChange?: (data: PlanningFormData) => void;
-  onSubmit?: (data: PlanningFormData) => void;
-  onSecondaryAction?: () => void;
-  primaryActionText?: string;
-  secondaryActionText?: string;
-  showSecondaryAction?: boolean;
-  loading?: boolean;
-  disabled?: boolean;
+const PlanningForm: React.FC<PlanningFormProps> = ({ className = '' }) => {
+  return (
+    <div className={`bg-bg-2 rounded-2xl shadow-luxury-lg p-8 mb-16 ${className}`}>
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-8">
+        {/* Location Input */}
+        <div className="relative">
+          <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+            <MapPin className="h-5 w-5 text-text-tertiary" />
+          </div>
+          <input
+            type="text"
+            placeholder="Enter your destination"
+            className="w-full pl-12 pr-4 py-4 bg-bg-1 border border-gray-200 rounded-lg text-body placeholder-text-tertiary focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all duration-200"
+          />
+        </div>
+        
+        {/* Date Input */}
+        <div className="relative">
+          <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+            <Calendar className="h-5 w-5 text-text-tertiary" />
+          </div>
+          <input
+            type="date"
+            className="w-full pl-12 pr-4 py-4 bg-bg-1 border border-gray-200 rounded-lg text-body text-text-primary focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all duration-200"
+          />
+        </div>
+        
+        {/* Guests Input */}
+        <div className="relative">
+          <div className="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none">
+            <Users className="h-5 w-5 text-text-tertiary" />
+          </div>
+          <select className="w-full pl-12 pr-4 py-4 bg-bg-1 border border-gray-200 rounded-lg text-body text-text-primary focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all duration-200 appearance-none">
+            <option value="">Select guests</option>
+            <option value="1">1 Guest</option>
+            <option value="2">2 Guests</option>
+            <option value="3">3 Guests</option>
+            <option value="4">4 Guests</option>
+            <option value="5+">5+ Guests</option>
+          </select>
+        </div>
+        
+        {/* Search Button */}
+        <Button size="lg" className="w-full">
+          Search
+        </Button>
+      </div>
+      
+      {/* Action Buttons */}
+      <div className="flex flex-col sm:flex-row gap-4 justify-center">
+        <Button variant="primary" size="lg">
+          Start Planning
+        </Button>
+        <Button variant="outline" size="lg">
+          Browse experiences
+        </Button>
+      </div>
+    </div>
+  )
 }
 
-export const PlanningForm = React.forwardRef<HTMLDivElement, PlanningFormProps>(
-  ({
-    className,
-    layout,
-    size,
-    data = {
-      location: "",
-      checkIn: null,
-      checkOut: null,
-      guests: "2-4",
-    },
-    onDataChange,
-    onSubmit,
-    onSecondaryAction,
-    primaryActionText = "Start Planning",
-    secondaryActionText = "Browse experiences",
-    showSecondaryAction = true,
-    loading = false,
-    disabled = false,
-    ...props
-  }, ref) => {
-    const [formData, setFormData] = React.useState<PlanningFormData>(data);
-
-    const handleDataChange = (field: keyof PlanningFormData, value: any) => {
-      const newData = { ...formData, [field]: value };
-      setFormData(newData);
-      onDataChange?.(newData);
-    };
-
-    const handleSubmit = (e: React.FormEvent) => {
-      e.preventDefault();
-      onSubmit?.(formData);
-    };
-
-    return (
-      <Card ref={ref} className={cn("shadow-luxury-lg", className)} {...props}>
-        <CardContent className={cn(planningFormVariants({ size }))}>
-          <form onSubmit={handleSubmit} className={cn(planningFormVariants({ layout }))}>
-            {/* Location Select */}
-            <div className="flex-1">
-              <LocationSelect
-                value={formData.location}
-                onLocationChange={(value) => handleDataChange("location", value)}
-                disabled={disabled}
-              />
-            </div>
-
-            {/* Date Range Picker */}
-            <div className="flex-1">
-            <DateRangePicker
-              value={[formData.checkIn, formData.checkOut]}
-              onChange={(dates) => {
-                if (dates) {
-                  handleDataChange("checkIn", dates[0]);
-                  handleDataChange("checkOut", dates[1]);
-                }
-              }}
-              disabled={disabled}
-            />
-            </div>
-
-            {/* Guest Selector */}
-            <div className="flex-1">
-              <GuestSelector
-                value={formData.guests}
-                onGuestChange={(value) => handleDataChange("guests", value)}
-              />
-            </div>
-
-            {/* Actions */}
-            <div className="flex flex-col sm:flex-row gap-3 lg:flex-col xl:flex-row">
-              <Button
-                type="submit"
-                size="lg"
-                disabled={disabled || loading}
-                className="w-full sm:w-auto lg:w-full xl:w-auto hover:scale-105 hover:shadow-glow transition-all duration-200"
-              >
-                {loading ? "Planning..." : primaryActionText}
-              </Button>
-              
-              {showSecondaryAction && (
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="lg"
-                  onClick={onSecondaryAction}
-                  disabled={disabled}
-                  className="w-full sm:w-auto lg:w-full xl:w-auto"
-                >
-                  {secondaryActionText}
-                </Button>
-              )}
-            </div>
-          </form>
-        </CardContent>
-      </Card>
-    );
-  }
-);
-PlanningForm.displayName = "PlanningForm";
+export default PlanningForm

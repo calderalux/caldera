@@ -3,7 +3,7 @@ import * as React from "react";
 import { DatePickerInput } from "@mantine/dates";
 import { cn } from "@/lib/utils";
 import { Calendar, X } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import Button from "@/components/common/Button";
 
 export interface DateRangePickerProps {
   value?: [Date | null, Date | null];
@@ -20,7 +20,7 @@ export interface DateRangePickerProps {
   required?: boolean;
 }
 
-const DateRangePicker = React.forwardRef<HTMLButtonElement, DateRangePickerProps>(
+const DateRangePicker = React.forwardRef<HTMLDivElement, DateRangePickerProps>(
   ({
     value,
     onChange,
@@ -36,6 +36,7 @@ const DateRangePicker = React.forwardRef<HTMLButtonElement, DateRangePickerProps
     required,
     ...props
   }, ref) => {
+    const [isOpen, setIsOpen] = React.useState(false);
 
     const sizeClasses = {
       sm: "h-9 px-3 text-sm",
@@ -59,9 +60,8 @@ const DateRangePicker = React.forwardRef<HTMLButtonElement, DateRangePickerProps
           </label>
         )}
         
-        <div className="relative">
+        <div className="relative" ref={ref}>
           <DatePickerInput
-            ref={ref}
             type="range"
             value={value}
             onChange={onChange}

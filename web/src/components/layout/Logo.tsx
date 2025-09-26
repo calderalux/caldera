@@ -1,46 +1,27 @@
-"use client";
-import Link from "next/link";
-import { Globe } from "lucide-react";
-import { cn } from "@/lib/utils";
+import React from 'react'
+import Link from 'next/link'
+import Image from 'next/image'
 
 interface LogoProps {
-  className?: string;
-  size?: "sm" | "md" | "lg";
-  showText?: boolean;
+  className?: string
 }
 
-export function Logo({ className, size = "md", showText = true }: LogoProps) {
-  const sizeClasses = {
-    sm: "w-8 h-8",
-    md: "w-10 h-10", 
-    lg: "w-12 h-12"
-  };
-
-  const textSizeClasses = {
-    sm: "text-xl",
-    md: "text-2xl",
-    lg: "text-3xl"
-  };
-
+const Logo: React.FC<LogoProps> = ({ className = '' }) => {
   return (
-    <Link href="/" className={cn("flex items-center gap-3 group", className)}>
-      <div className={cn(
-        "bg-gradient-primary rounded-lg flex items-center justify-center group-hover:scale-105 transition-transform duration-200",
-        sizeClasses[size]
-      )}>
-        <Globe className={cn(
-          "text-white",
-          size === "sm" ? "h-4 w-4" : size === "md" ? "h-6 w-6" : "h-8 w-8"
-        )} />
-      </div>
-      {showText && (
-        <span className={cn(
-          "font-heading font-bold bg-gradient-primary bg-clip-text text-transparent",
-          textSizeClasses[size]
-        )}>
-          Expajo
-        </span>
-      )}
-    </Link>
-  );
+    <div className={`flex items-center ${className}`}>
+      {/* Logo Sample 1 */}
+      <Link href="/" className="flex items-center group">
+      <Image
+            src="/images/logo-sample1.png"
+            alt="Expajo Logo Sample 1"
+            width={100}
+            height={100}
+            className="object-contain transition-transform duration-200 group-hover:scale-105"
+            priority
+          />
+      </Link>
+    </div>
+  )
 }
+
+export default Logo
