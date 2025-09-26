@@ -1,6 +1,6 @@
 import React from 'react'
 import TestimonialCard from './TestimonialCard'
-import CarouselControls from './CarouselControls'
+import Carousel from '../common/Carousel'
 
 interface Testimonial {
   id: string
@@ -70,16 +70,18 @@ const TestimonialsSection: React.FC<TestimonialsSectionProps> = ({
         </div>
         
         {/* Testimonials Carousel */}
-        <div className="relative">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {displayTestimonials.map((testimonial) => (
-              <TestimonialCard key={testimonial.id} testimonial={testimonial} />
-            ))}
-          </div>
-          
-          {/* Carousel Controls */}
-          <CarouselControls />
-        </div>
+        <Carousel
+          className="max-w-6xl mx-auto"
+          autoPlay={true}
+          autoPlayInterval={5000}
+          loop={true}
+          showControls={true}
+          showDots={true}
+        >
+          {displayTestimonials.map((testimonial) => (
+            <TestimonialCard key={testimonial.id} testimonial={testimonial} />
+          ))}
+        </Carousel>
       </div>
     </section>
   )

@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Playfair_Display, Lato } from "next/font/google";
-import { MantineProvider, createTheme } from "@mantine/core";
-import "@mantine/core/styles.css";
+import { NextUIProvider } from "@nextui-org/react";
 import "./globals.css";
 
 const playfair = Playfair_Display({
@@ -17,14 +16,53 @@ const lato = Lato({
   display: "swap",
 });
 
-// Mantine v7 theme configuration
-const theme = createTheme({
-  primaryColor: 'blue',
-  fontFamily: 'var(--font-body), system-ui, sans-serif',
-  headings: {
-    fontFamily: 'var(--font-heading), serif',
+// NextUI theme configuration
+const nextUITheme = {
+  colors: {
+    primary: {
+      50: '#f0f4ff',
+      100: '#e0e7ff',
+      200: '#c7d2fe',
+      300: '#a5b4fc',
+      400: '#818cf8',
+      500: '#4362FF',
+      600: '#6366f1',
+      700: '#4f46e5',
+      800: '#4338ca',
+      900: '#3730a3',
+      DEFAULT: '#4362FF',
+      foreground: '#ffffff',
+    },
+    secondary: {
+      50: '#faf5ff',
+      100: '#f3e8ff',
+      200: '#e9d5ff',
+      300: '#d8b4fe',
+      400: '#c084fc',
+      500: '#7530FF',
+      600: '#9333ea',
+      700: '#7c3aed',
+      800: '#6b21a8',
+      900: '#581c87',
+      DEFAULT: '#7530FF',
+      foreground: '#ffffff',
+    },
+    accent: {
+      50: '#ecfdf5',
+      100: '#d1fae5',
+      200: '#a7f3d0',
+      300: '#6ee7b7',
+      400: '#34d399',
+      500: '#039855',
+      600: '#059669',
+      700: '#047857',
+      800: '#065f46',
+      900: '#064e3b',
+      DEFAULT: '#039855',
+      foreground: '#ffffff',
+    },
   },
-});
+};
 
 export const metadata: Metadata = {
   title: {
@@ -102,9 +140,9 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${playfair.variable} ${lato.variable}`}>
       <body className="antialiased bg-bg-1 text-gray-900 min-h-screen font-body">
-        <MantineProvider theme={theme}>
+        <NextUIProvider>
           {children}
-        </MantineProvider>
+        </NextUIProvider>
       </body>
     </html>
   );

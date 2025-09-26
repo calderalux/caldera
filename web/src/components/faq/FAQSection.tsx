@@ -1,5 +1,5 @@
 import React from 'react'
-import Accordion from './Accordion'
+import HeroUIAccordion from './HeroUIAccordion'
 import Button from '../common/Button'
 import { MessageCircle, Mail } from 'lucide-react'
 
@@ -68,7 +68,11 @@ const FAQSection: React.FC<FAQSectionProps> = ({
         
         {/* FAQ Accordion */}
         <div className="mb-16">
-          <Accordion faqs={displayFAQs} />
+          <HeroUIAccordion 
+            faqs={displayFAQs} 
+            variant="shadow"
+            selectionMode="multiple"
+          />
         </div>
         
         {/* Contact CTA */}
